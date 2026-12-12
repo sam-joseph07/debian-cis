@@ -1,0 +1,6 @@
+chmod +x bin/hardening.sh bin/hardening/*.sh
+sudo cp debian/default /etc/default/cis-hardening
+sudo sed -i "s#/opt/cis-hardening#$(pwd)#g" /etc/default/cis-hardening
+sudo ./bin/hardening.sh --set-hardening-level #
+#sudo ./bin/hardening.sh --audit-all
+sudo ./bin/hardening.sh --apply
